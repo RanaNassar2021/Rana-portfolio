@@ -2,7 +2,7 @@ const Data = [
    {
       cardTitle: "Jeel Energy Website",
       description: "A bilingual website for an oil and energy company, supporting two languages. It is built with Next.js, TypeScript, and Tailwind CSS, with sections for services, projects, and contact information.",
-      img: `${process.env.PUBLIC_URL}/images/project1.png`,
+      img: `${process.env.PUBLIC_URL}/images/project1.PNG`,
       URL: "https://jeel-energy.com/"
    },
    {
