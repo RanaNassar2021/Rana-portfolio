@@ -1,25 +1,20 @@
 import "./App.css";
+import Data from "./Data";
+
+const currentFreelanceProjects = Data.filter((project) =>
+  ["CBM Pack Optimization", "Jeel Energy Website", "Pixel Art & Animation Studio"].includes(project.cardTitle)
+);
+
 const freelanceJobs = [
   {
     company: "DXspring Freelancing",
-    dates: "January 2023 – December 2023",
+    dates: "july 2022 – october 2024",
     points: [
-      "Developed and implemented highly responsive user interface components for web and mobile apps using React.js.",
-      "Used JavaScript, HTML, CSS, TypeScript, jQuery, MUI, and React.js to create data visualization tools and optimize cross-browser performance.",
-      "Built interactive technologies for menus, online forms, and dynamic content.",
-      "Collaborated with backend teams to integrate APIs and improve user workflows.",
-      "Worked with clients and designers to create strong and effective applications.",
+      "Built responsive React interfaces for web and mobile, including dashboards, forms, and interactive features. ",
+      "Integrated APIs and collaborated with clients, designers, and backend teams using JavaScript, TypeScript, HTML, CSS, jQuery, and MUI.",
     ],
   },
-  {
-    company: "PICTURA E-commerce (Freelancing Project)",
-    dates: "June 2023 – December 2023",
-    points: [
-      "Developed responsive interfaces for web and mobile using React.js and Next.js.",
-      "Created data visualization tools and optimized performance for different browsers and devices.",
-      "Built interactive web features and collaborated closely with designers and stakeholders.",
-    ],
-  },
+
 ];
 
 const mtorPoints = [
@@ -32,7 +27,9 @@ const mtorPoints = [
 ];
 
 const videos = [
+  { src: `${process.env.PUBLIC_URL}/videos/cbm.mp4`, title: "CBM pack Optimization" },
   { src: `${process.env.PUBLIC_URL}/videos/dashboard.mp4`, title: "Dashboard" },
+  { src: `${process.env.PUBLIC_URL}/videos/mario.mp4`, title: "PixelFlow – Pixel Art & Animation Studio" },
   {
     src: `${process.env.PUBLIC_URL}/videos/oil-video.mp4`,
     title: "Oil Platform",
@@ -80,7 +77,7 @@ function Experience() {
                 >
                   MTOR.co
                 </a>{" "}
-                &middot; August 2024 – Present
+                &middot; August 2024 – August 2026
               </p>
               <ul className="freelance-points">
                 {mtorPoints.map((point) => (
@@ -88,23 +85,51 @@ function Experience() {
                 ))}
               </ul>
             </div>
+            <div>
+              {freelanceJobs.map((job) => (
+                <div key={job.company} className="freelance-job">
+                  <p id="experience-meta">
+                    <span className="text-white">{job.company}</span> &middot;{" "}
+                    {job.dates}
+                  </p>
+                  <ul className="freelance-points">
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="col-12 col-md-6 experience-header text-start">
-            <h4 id="experience-role">Front-end React Developer</h4>
-            {freelanceJobs.map((job) => (
-              <div key={job.company} className="freelance-job">
-                <p id="experience-meta">
-                  <span className="text-white">{job.company}</span> &middot;{" "}
-                  {job.dates}
-                </p>
-                <ul className="freelance-points">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <h4 id="experience-role">Freelance Front-end Developer</h4>
+            <div className="freelance-job">
+              <p id="experience-meta">Freelance &middot; June 2026 – Present</p>
+              {currentFreelanceProjects.map((project) => (
+                <article key={project.cardTitle} className="experience-project">
+                  <h5>
+                    <a
+                      className="text-reset text-decoration-underline"
+                      href={project.URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {project.cardTitle}
+                    </a>
+                  </h5>
+                  <p className="experience-project-description">
+                    {project.experienceDescription || project.description}
+                  </p>
+                  {project.technologies && (
+                    <p className="experience-project-technologies">
+                      <strong>Technologies:</strong> {project.technologies}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+
           </div>
         </div>
       </div>

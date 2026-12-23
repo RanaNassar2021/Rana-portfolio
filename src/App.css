@@ -15,9 +15,49 @@ body {
   background-color: #282c34;
 }
 
-#first-section {
-  background-color: #2a4365;
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #172a43;
   color: white;
+  --cursor-x: -1000px;
+  --cursor-y: -1000px;
+}
+
+.hero-cursor-glow {
+  position: absolute;
+  top: var(--cursor-y);
+  left: var(--cursor-x);
+  width: 820px;
+  height: 820px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(111, 190, 245, 0.28) 0%, rgba(66, 153, 225, 0.13) 38%, transparent 72%);
+  filter: blur(12px);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    top 0.12s ease-out,
+    left 0.12s ease-out,
+    opacity 0.25s ease;
+}
+
+.hero-section > :not(.hero-cursor-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section:hover .hero-cursor-glow {
+  opacity: 1;
+}
+
+@media (max-width: 540px) {
+  .hero-cursor-glow {
+    width: 520px;
+    height: 520px;
+  }
 }
 
 #title {
@@ -77,6 +117,36 @@ body {
   padding-bottom: 3rem;
 }
 
+#second-section .project-card {
+  width: 100%;
+  height: 400px;
+}
+
+#second-section .project-card-image {
+  flex: 0 0 180px;
+  height: 180px;
+  object-fit: cover;
+}
+
+#second-section .project-card-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#second-section .project-card-body .card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+
+}
+
+#second-section .project-card-actions {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
 #third-section {
   background: #2a4365;
 }
@@ -110,6 +180,29 @@ body {
 
 .freelance-job {
   margin-bottom: 1rem;
+}
+
+.experience-project {
+  margin-bottom: 0.9rem;
+}
+
+.experience-project h5,
+.previous-freelance-heading {
+  color: #90cdf4;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.experience-project-description,
+.experience-project-technologies {
+  color: #cbd5e0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 0.4rem;
+}
+
+.experience-project-description {
+  white-space: pre-line;
 }
 
 .freelance-points {
@@ -355,15 +448,6 @@ select.input-error {
     margin: 0.5rem auto !important;
     padding-right: 0;
     padding-left: 0;
-  }
-
-  #second-section .card {
-    height: 100%;
-  }
-
-  #second-section .card-img-top {
-    max-height: 240px;
-    object-fit: cover;
   }
 
   #experience-section {

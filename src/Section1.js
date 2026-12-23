@@ -42,9 +42,18 @@ function TechStack() {
 }
 
 function FirstSection() {
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--cursor-x', `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty('--cursor-y', `${event.clientY - bounds.top}px`);
+  };
+
   return (
     <>
-      <div id='first-section' className='p-5' >
+      <div id='first-section' className='p-5 hero-section' onPointerMove={handlePointerMove}>
+        <div className='hero-cursor-glow' aria-hidden='true' />
         <div className='d-flex align-items-center 
    justify-content-center' id='picture-div' >
           <img src={me} alt="Rana" id='me'
@@ -60,10 +69,7 @@ function FirstSection() {
         </div>
 
         <div className='d-flex  text-center p-1 pt-2' >
-          I am front-end web developer with strong design skills and knowledge.
-          My approach to every single project is careful planning, research and testing,
-          of an end result. Never missing a chance to learn something and get hold of new
-          technologies.
+        Detail-oriented Front-End React Developer with 4 years of experience building high-performance, responsive web applications and enterprise dashboards. Skilled in React.js, Next.js, TypeScript, Redux Toolkit, and UI framework optimization. Proven track record in automating workflows, integrating complex REST APIs, and leveraging AI modules to enhance operational efficiency. Adept at agile collaboration with cross-functional teams to deliver scalable, maintainable frontend solutions.
         </div>
         <div className='d-flex align-items-center justify-content-center mt-2 '>
           <figure>
